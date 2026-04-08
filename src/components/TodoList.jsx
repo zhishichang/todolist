@@ -1,7 +1,7 @@
 import TodoItem from './TodoItem'
 import './TodoList.css'
 
-function TodoList({ todos }) {
+function TodoList({ todos, onDelete }) {
   return (
     <section className="todo-list">
       {todos.length === 0 ? (
@@ -9,7 +9,7 @@ function TodoList({ todos }) {
       ) : (
         <ul className="todo-ul">
           {todos.map(todo => (
-            <TodoItem key={todo.id} todo={todo} />
+            <TodoItem key={todo.id} todo={todo} onDelete={onDelete} />
           ))}
         </ul>
       )}

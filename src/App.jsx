@@ -16,12 +16,16 @@ function App() {
     setTodos([...todos, newTodo])
   }
 
+  const deleteTodo = (id) => {
+    setTodos(todos.filter(todo => todo.id !== id))
+  }
+
   const completedCount = todos.filter(todo => todo.completed).length
 
   return (
     <div className="app">
       <Header onAdd={addTodo} />
-      <TodoList todos={todos} />
+      <TodoList todos={todos} onDelete={deleteTodo} />
       <Footer total={todos.length} completed={completedCount} />
     </div>
   )
