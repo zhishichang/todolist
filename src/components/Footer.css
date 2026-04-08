@@ -1,0 +1,11 @@
+.footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.todo-count {
+  font-size: 14px;
+  color: #888;
+}
