@@ -1,14 +1,28 @@
+import { useState } from 'react'
 import Header from './components/Header'
 import TodoList from './components/TodoList'
 import Footer from './components/Footer'
 import './App.css'
 
 function App() {
+  const [todos, setTodos] = useState([])
+
+  const addTodo = (text) => {
+    const newTodo = {
+      id: Date.now(),
+      text,
+      completed: false
+    }
+    setTodos([...todos, newTodo])
+  }
+
+  const completedCount = todos.filter(todo => todo.completed).length
+
   return (
     <div className="app">
-      <Header />
-      <TodoList />
-      <Footer total={4} completed={2} />
+      <Header onAdd={addTodo} />
+      <TodoList todos={todos} />
+      <Footer total={todos.length} completed={completedCount} />
     </div>
   )
 }

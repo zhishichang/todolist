@@ -1,17 +1,9 @@
 import './TodoItem.css'
 
-function TodoItem({ text, completed }) {
+function TodoItem({ todo }) {
   return (
-    <li className={`todo-item ${completed ? 'completed' : ''}`}>
-      <div className="todo-content">
-        <input
-          type="checkbox"
-          className="checkbox"
-          defaultChecked={completed}
-        />
-        <span className="todo-text">{text}</span>
-      </div>
-      <button className="delete-btn">删除</button>
+    <li className="todo-item">
+      <span className="todo-text">{todo.text}</span>
     </li>
   )
 }
